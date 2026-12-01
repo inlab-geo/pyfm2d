@@ -2,10 +2,9 @@ import numpy as np
 import scipy
 import ctypes
 from pathlib import Path
-from site import getsitepackages
 
 
-package_dir = Path(getsitepackages()[0]) / "pyfm2d"
+package_dir = Path(__file__).resolve().parent
 lib_path = next(package_dir.glob("libfm2d*.so"))
 libfm2d = ctypes.cdll.LoadLibrary(str(lib_path))
 
