@@ -1,11 +1,16 @@
 import numpy as np
 import scipy
 import ctypes
+from importlib.util import find_spec
 from pathlib import Path
 
 
-package_dir = Path(__file__).resolve().parent
-lib_path = next(package_dir.glob("libfm2d*.so"))
+package_paths = find_spec(__package__).submodule_search_locations
+lib_path = next(
+    lib
+    for package_path in package_paths
+    for lib in Path(package_path).glob("libfm2d*.so")
+)
 libfm2d = ctypes.cdll.LoadLibrary(str(lib_path))
 
 
